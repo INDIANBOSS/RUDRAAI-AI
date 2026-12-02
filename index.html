@@ -2,54 +2,422 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RUDRAAI - Customer Orders</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUDRAAI | Premium AI Studio</title>
+<meta name="description" content="RUDRAAI Creative Studio - AI design, video and content services.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg:#080d1b;
+  --panel:#111a2d;
+  --panel2:#151f35;
+  --text:#f4f7ff;
+  --muted:#94a3bd;
+  --blue:#4285ff;
+  --purple:#9565ff;
+  --border:rgba(255,255,255,.09);
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  padding:28px 18px;
+  background:#0c1425;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+.brand {
+  font:700 27px 'Space Grotesk',sans-serif;
+  letter-spacing:1px;
+  margin:4px 10px 5px;
+}
+.brand span {color:#6b91ff}
+.tagline {color:var(--muted);font-size:11px;margin:0 10px 36px}
+.nav-title {
+  color:#64738e;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  margin:20px 12px 10px;
+}
+.nav a {
+  display:block;
+  padding:12px 13px;
+  border-radius:10px;
+  color:#aab7cf;
+  font-size:13px;
+  margin:3px 0;
+}
+.nav a.active {
+  color:white;
+  background:linear-gradient(100deg,rgba(66,133,255,.23),rgba(149,101,255,.13));
+  border:1px solid rgba(93,132,255,.22);
+}
+.nav a:hover {background:rgba(255,255,255,.06);color:white}
+.sidebar-bottom {
+  margin-top:auto;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel);
+}
+.sidebar-bottom p {font-size:12px;color:var(--muted);line-height:1.6}
+.sidebar-bottom strong {display:block;margin-bottom:5px;font-size:13px}
+.main {flex:1;min-width:0;padding:28px 34px 40px}
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:35px;
+}
+.topbar small {color:var(--muted);font-size:12px}
+.topbar h2 {font:600 18px 'Space Grotesk',sans-serif}
+.profile {
+  border:1px solid var(--border);
+  background:var(--panel);
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:12px;
+}
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:42px;
+  border:1px solid rgba(112,137,255,.22);
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 85% 10%,rgba(125,75,255,.3),transparent 40%),
+    radial-gradient(ellipse at 65% 100%,rgba(35,116,255,.2),transparent 45%),
+    linear-gradient(120deg,#142442,#11162d);
+}
+.eyebrow {
+  color:#a8baff;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:17px;
+}
+.hero h1 {
+  font:700 clamp(30px,5vw,49px) 'Space Grotesk',sans-serif;
+  line-height:1.13;
+  max-width:650px;
+  margin-bottom:15px;
+}
+.hero h1 span {
+  background:linear-gradient(90deg,#68a4ff,#bd8aff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p {color:#b0bdd4;font-size:14px;line-height:1.8;max-width:520px}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn {
+  display:inline-block;
+  padding:12px 18px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+}
+.btn-primary {background:linear-gradient(100deg,#397cff,#895cff);color:white}
+.btn-secondary {border:1px solid rgba(255,255,255,.2);color:#e2eaff}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:10px;
+  margin:34px 0 17px;
+}
+.section-head h2 {font:600 19px 'Space Grotesk',sans-serif}
+.section-head p {color:var(--muted);font-size:11px;margin-top:5px}
+.muted {color:var(--muted);font-size:11px}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  margin-top:22px;
+}
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  border-radius:15px;
+}
+.stat .icon {font-size:21px}
+.stat strong {display:block;font:700 25px 'Space Grotesk',sans-serif;margin:10px 0 4px}
+.stat span {color:var(--muted);font-size:11px}
+.services {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+.service {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  transition:.2s;
+}
+.service:hover {transform:translateY(-3px);border-color:rgba(100,140,255,.4)}
+.art {
+  height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:52px;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(91,119,255,.3),transparent 60%),
+    linear-gradient(135deg,#172c50,#211a42);
+}
+.service:nth-child(2) .art {
+  background:radial-gradient(circle,rgba(170,93,255,.3),transparent 60%),linear-gradient(135deg,#202048,#152c46);
+}
+.service:nth-child(3) .art {
+  background:radial-gradient(circle,rgba(50,190,220,.22),transparent 60%),linear-gradient(135deg,#143346,#20264b);
+}
+.service-content {padding:19px}
+.service h3 {font:600 16px 'Space Grotesk',sans-serif;margin-bottom:8px}
+.service p {color:var(--muted);font-size:12px;line-height:1.7;min-height:42px}
+.service .link {display:inline-block;color:#8db0ff;font-size:11px;font-weight:700;margin-top:15px}
+.two-col {
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:17px;
+}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:22px;
+}
+.panel h3 {font:600 15px 'Space Grotesk',sans-serif;margin-bottom:7px}
+.panel > p {font-size:12px;color:var(--muted);line-height:1.7}
+.empty {
+  text-align:center;
+  padding:27px 10px 13px;
+}
+.empty .big {font-size:31px;margin-bottom:10px}
+.empty p {font-size:12px;color:var(--muted);line-height:1.7}
+.status {
+  display:inline-block;
+  margin-top:14px;
+  padding:6px 10px;
+  border-radius:20px;
+  background:rgba(149,101,255,.13);
+  color:#c3aaff;
+  font-size:10px;
+  font-weight:700;
+}
+.hub {
+  margin-top:17px;
+  padding:23px;
+  border-radius:17px;
+  border:1px solid rgba(63,153,255,.2);
+  background:linear-gradient(110deg,rgba(37,100,180,.18),rgba(113,67,190,.16));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.hub h3 {font:600 16px 'Space Grotesk',sans-serif;margin-bottom:6px}
+.hub p {font-size:12px;color:var(--muted);line-height:1.6}
+.hub-icon {font-size:32px}
+footer {
+  margin-top:35px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  color:#687894;
+  font-size:11px;
+  line-height:1.8;
+}
+@media(max-width:900px) {
+  .sidebar {width:205px}
+  .main {padding:24px 20px}
+  .services {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+  .layout {display:block}
+  .sidebar {width:100%;padding:16px;border-right:0;border-bottom:1px solid var(--border)}
+  .brand {font-size:23px}
+  .tagline {margin-bottom:13px}
+  .nav-title,.sidebar-bottom {display:none}
+  .nav {display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .nav a {white-space:nowrap;padding:9px 11px;font-size:11px}
+  .main {padding:20px 15px 30px}
+  .topbar {margin-bottom:20px}
+  .hero {padding:27px 21px}
+  .stats {gap:9px}
+  .stat {padding:13px 10px}
+  .stat strong {font-size:20px}
+  .stat span {font-size:10px}
+  .services {grid-template-columns:1fr}
+  .art {height:120px}
+  .two-col {grid-template-columns:1fr}
+  .hub {align-items:flex-start}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>RUDRAAI</h1>
-    <p>Customer Order Dashboard</p>
-  </header>
+<div class="layout">
 
-  <main>
-    <h2>Our AI Services</h2>
+<aside class="sidebar">
+  <div class="brand">RUDRA<span>AI</span></div>
+  <div class="tagline">YOUR CREATIVE AI WORKSPACE</div>
 
-    <section class="dashboard">
-      <article class="card">
-        <h3>🎨 Poster Design</h3>
-        <p>Business posters and social media designs.</p>
-      </article>
+  <nav class="nav">
+    <div class="nav-title">WORKSPACE</div>
+    <a class="active" href="#overview">⌂ &nbsp; Overview</a>
+    <a href="#studio">✦ &nbsp; AI Studio</a>
+    <a href="#projects">▣ &nbsp; My Projects</a>
+    <a href="#orders">▤ &nbsp; Customer Orders</a>
+    <div class="nav-title">TOOLS</div>
+    <a href="#smartphone">◈ &nbsp; Smartphone Hub</a>
+    <a href="#footer">⚙ &nbsp; About RUDRAAI</a>
+  </nav>
 
-      <article class="card">
-        <h3>🎬 Video Creation</h3>
-        <p>Promotional and animated videos.</p>
-      </article>
+  <div class="sidebar-bottom">
+    <strong>✦ RUDRAAI Studio</strong>
+    <p>Your creative workspace for posters, videos and digital content.</p>
+  </div>
+</aside>
 
-      <article class="card">
-        <h3>✍️ Blog Writing</h3>
-        <p>Hindi and English articles and content.</p>
-      </article>
-    </section>
+<main class="main" id="overview">
 
-    <h2>Place Your Order</h2>
-    <section class="card">
-      <p>Customer order form — demo version.</p>
-      <p>Order submission will be connected in the next step.</p>
-      <label>Customer Name</label>
-      <input type="text" placeholder="Enter your name">
+  <div class="topbar">
+    <div>
+      <small>RUDRAAI WORKSPACE</small>
+      <h2>Dashboard Overview</h2>
+    </div>
+    <div class="profile">◉ &nbsp; Admin Workspace</div>
+  </div>
 
-      <label>Choose Service</label>
-      <select>
-        <option>Poster Design</option>
-        <option>Video Creation</option>
-        <option>Blog Writing</option>
-      </select>
+  <section class="hero">
+    <div class="eyebrow">WELCOME TO RUDRAAI</div>
+    <h1>Create beyond <span>limits.</span></h1>
+    <p>
+      One creative workspace for AI posters, animated videos,
+      blog writing and smartphone intelligence.
+      Build your ideas into something amazing.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#studio">Explore AI Studio →</a>
+      <a class="btn btn-secondary" href="#projects">View Projects</a>
+    </div>
+  </section>
 
-      <label>Order Details</label>
-      <textarea placeholder="Describe what you need"></textarea>
-    </section>
-  </main>
+  <section class="stats">
+    <div class="stat">
+      <div class="icon">🎨</div>
+      <strong>03</strong>
+      <span>Creative Services</span>
+    </div>
+    <div class="stat">
+      <div class="icon">📁</div>
+      <strong>00</strong>
+      <span>Projects Added</span>
+    </div>
+    <div class="stat">
+      <div class="icon">📨</div>
+      <strong>—</strong>
+      <span>Order System Coming Soon</span>
+    </div>
+  </section>
+
+  <div class="section-head" id="studio">
+    <div>
+      <h2>AI Creative Studio</h2>
+      <p>Choose your creative service</p>
+    </div>
+    <span class="muted">03 SERVICES</span>
+  </div>
+
+  <section class="services">
+    <article class="service">
+      <div class="art">🎨</div>
+      <div class="service-content">
+        <h3>Poster Studio</h3>
+        <p>Business posters, social media graphics, thumbnails and promotional designs.</p>
+        <a class="link" href="#orders">Explore service →</a>
+      </div>
+    </article>
+
+    <article class="service">
+      <div class="art">🎬</div>
+      <div class="service-content">
+        <h3>Video Studio</h3>
+        <p>Animated stories, promotional videos, reels and creative video projects.</p>
+        <a class="link" href="#orders">Explore service →</a>
+      </div>
+    </article>
+
+    <article class="service">
+      <div class="art">✍️</div>
+      <div class="service-content">
+        <h3>Blog & Content</h3>
+        <p>Hindi and English articles, website content, product descriptions and ideas.</p>
+        <a class="link" href="#orders">Explore service →</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-head" id="projects">
+    <div>
+      <h2>Workspace Activity</h2>
+      <p>Your projects and customer workflow</p>
+    </div>
+  </div>
+
+  <section class="two-col">
+    <div class="panel">
+      <h3>Recent Projects</h3>
+      <p>Your creative work will appear here.</p>
+      <div class="empty">
+        <div class="big">📂</div>
+        <p>No projects added yet.<br>Your project dashboard is ready for future work.</p>
+        <span class="status">PROJECTS COMING SOON</span>
+      </div>
+    </div>
+
+    <div class="panel" id="orders">
+      <h3>Customer Orders</h3>
+      <p>Manage future poster, video and blog requests here.</p>
+      <div class="empty">
+        <div class="big">📨</div>
+        <p>Customer order submission is not connected yet.</p>
+        <span class="status">ORDER SYSTEM IN DEVELOPMENT</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub" id="smartphone">
+    <div>
+      <h3>◈ Smartphone Intelligence Hub</h3>
+      <p>UAE and global smartphone research, launches, specifications and price comparisons.</p>
+      <span class="status">RESEARCH MODULE PLANNED</span>
+    </div>
+    <div class="hub-icon">📱</div>
+  </section>
+
+  <footer id="footer">
+    <strong>RUDRAAI — Creative Intelligence Platform</strong><br>
+    Dashboard prototype. AI tools, customer orders, project storage and automation
+    are not connected yet. These features will be added in future development.
+    <br>© 2026 RUDRAAI. All rights reserved.
+  </footer>
+
+</main>
+</div>
 </body>
 </html>
