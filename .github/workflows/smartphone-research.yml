@@ -1,0 +1,35 @@
+
+name: RUDRAAI Smartphone Research
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  smartphone-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate research digest
+        run: python scripts/smartphone_research.py
+
+      - name: Save digest as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rudraai-smartphone-research
+          path: reports/smartphone-research.md
+          if-no-files-found: error
+          retention-days: 14
