@@ -7,7 +7,7 @@ on:
     - cron: "0 2 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   rudraai:
@@ -26,15 +26,25 @@ jobs:
       - name: Generate smartphone research
         run: python scripts/smartphone_research.py
 
-      - name: Generate Hindi and English blog drafts
+      - name: Generate blog drafts
         run: python scripts/blog_writer.py
 
-      - name: Save research and blog reports
+      - name: Save reports to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update RUDRAAI research and blog reports"
+            git push
+          else
+            echo "No report changes to save"
+          fi
+
+      - name: Upload downloadable reports
         uses: actions/upload-artifact@v4
         with:
           name: rudraai-research-and-blog
-          path: |
-            reports/smartphone-research.md
-            reports/blog-drafts.md
+          path: reports/
           if-no-files-found: error
           retention-days: 14
