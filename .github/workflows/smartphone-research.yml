@@ -1,5 +1,5 @@
 
-name: RUDRAAI Smartphone Research
+name: RUDRAAI Research and Blog Writer
 
 on:
   workflow_dispatch:
@@ -10,9 +10,9 @@ permissions:
   contents: read
 
 jobs:
-  smartphone-research:
+  rudraai:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Check out repository
@@ -23,13 +23,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate research digest
+      - name: Generate smartphone research
         run: python scripts/smartphone_research.py
 
-      - name: Save digest as downloadable artifact
+      - name: Generate Hindi and English blog drafts
+        run: python scripts/blog_writer.py
+
+      - name: Save research and blog reports
         uses: actions/upload-artifact@v4
         with:
-          name: rudraai-smartphone-research
-          path: reports/smartphone-research.md
+          name: rudraai-research-and-blog
+          path: |
+            reports/smartphone-research.md
+            reports/blog-drafts.md
           if-no-files-found: error
           retention-days: 14
